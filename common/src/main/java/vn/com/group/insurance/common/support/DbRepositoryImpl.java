@@ -14,11 +14,13 @@ public class DbRepositoryImpl<E, ID extends Serializable>
 
     private final JpaEntityInformation<E, ?> entityInformation;
     private final EntityManager entityManager;
+    private final JpaStoredProcedureExecutor storedProcedureExecutor;
 
     public DbRepositoryImpl(JpaEntityInformation<E, ?> entityInformation, EntityManager entityManager) {
         super(entityInformation, entityManager);
         this.entityInformation = entityInformation;
         this.entityManager = entityManager;
+        this.storedProcedureExecutor = new JpaStoredProcedureExecutor(entityManager);
     }
 
     // --- Implementing ReadableRepository ---
@@ -66,6 +68,16 @@ public class DbRepositoryImpl<E, ID extends Serializable>
     @Override
     public <S extends E> S update(S entity) {
         return null;
+    }
+
+    @Override
+    public void call(String procedureName) {
+        storedProcedureExecutor.call(procedureName);
+    }
+
+    @Override
+    public void call(String procedureName, Object parameter) {
+        storedProcedureExecutor.call(procedureName, parameter);
     }
 
     // (Implement your Batch/Writable methods here too)

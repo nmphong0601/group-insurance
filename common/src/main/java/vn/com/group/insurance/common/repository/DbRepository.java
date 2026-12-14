@@ -19,4 +19,20 @@ public interface DbRepository<E, ID extends Serializable>
         extends ScannableRepository<E, ID>,
         BatchReadableRepository<E, ID>,
         BatchWritableRepository<E, ID> {
+
+    /**
+     * Invokes a stored procedure without parameters using JPA.
+     *
+     * @param procedureName the stored procedure name
+     */
+    void call(String procedureName);
+
+    /**
+     * Invokes a stored procedure using the given parameter bean or {@code Map} via JPA,
+     * populating any {@code @Out}, {@code @InOut}, and {@code @ResultSet} fields.
+     *
+     * @param procedureName the stored procedure name
+     * @param parameter     the parameter object or {@code Map}, or {@code null}
+     */
+    void call(String procedureName, Object parameter);
 }
